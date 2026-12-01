@@ -1,0 +1,16 @@
+ID Update - pakej app luar talian (PWA)
+Edisi: Case Definitions for Infectious Diseases in Malaysia, 4th Edition 2026
+
+CARA HOS (sekali sahaja):
+1. Muat naik SEMUA kandungan folder ini ke repo GitHub baharu (cth. id-update), kekalkan struktur folder.
+2. Settings > Pages > Source: Deploy from branch > main / (root) > Save.
+3. Pautan app: https://<nama-pengguna>.github.io/id-update/
+   (Kamus ID lama di repo kamus-id tidak terjejas.)
+
+CARA PASANG DI TELEFON:
+- Android (Chrome): buka pautan > menu ⋮ > "Add to Home screen" / "Install app".
+- iPhone (Safari): buka pautan > butang Share > "Add to Home Screen".
+- Komputer (Chrome/Edge): ikon "Install" di bar alamat.
+Buka sekali dengan internet supaya semua data & halaman PDF disimpan; selepas itu boleh guna tanpa internet.
+
+KEMAS KINI: bila fail diganti, tukar nama cache dalam sw.js (const C='idu-...') supaya telefon memuat versi baharu.

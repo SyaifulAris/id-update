@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Update · Edisi ke-4</title>
+<style>@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}</style>
+<meta name="theme-color" content="#12233d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ID Update">
+<style>
+/* VOICE: clinical field reference — calm, exact, quick to scan on a ward or at the district office.
+   IDEA: the MOH surveillance handbook turned into a tabbed register; each disease is an index card whose tab is the notification band.
+   PICTURE: the search box and A–Z register themselves, each row carrying a coloured timeframe tab (24 jam red, 7 hari orange, cluster blue, lab grey).
+   COLOUR and TYPE: white ground, deep ink-navy band, poster red #d42a20 as the one sharp accent; Poppins (the handbook's face) for titles, Inter for body.
+   LAYOUT: navy header with search across the full width, sticky tab bar, list → card detail with summary panel then the full definition. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#14202e,#e7ecf3);--mute:light-dark(#5a6878,#9aa8b8);
+--line:light-dark(#dfe5ec,#263244);--soft:light-dark(#f4f6f9,#151d2b);--navy:light-dark(#12233d,#0a1424);
+--r24:#d42a20;--r7:#e3700f;--rc:#2f6db5;--rl:#7b8794;--hi:light-dark(#fff1c2,#4a3c0a);--link:light-dark(#1450b8,#8db8ff);
+--conf:light-dark(#fff3d6,#3a2c0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.pop{font-family:Poppins,Inter,sans-serif}
+a{color:var(--link)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--navy);color:#fff;padding:22px 0 18px}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.brand h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:700;letter-spacing:-.3px}
+.brand .ed{font-size:14px;color:#c9d6e8}
+.brand .ed b{color:#fff;font-weight:600}
+.search{margin-top:16px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:4px 6px 4px 14px;max-width:760px}
+.search svg{flex:none}
+.search input{flex:1;border:0;outline:0;background:transparent;color:#14202e;font-size:17px;padding:11px 4px;min-height:44px}
+.search button{border:0;background:#e9eef5;color:#14202e;border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:#c9d6e8}
+.stats b{color:#fff;font-family:Poppins;font-weight:600}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+nav.tabs a{flex:none;text-decoration:none;color:var(--mute);padding:13px 14px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;min-height:44px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--r24)}
+main{padding:20px 0 60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chips .lbl{font-size:13px;color:var(--mute);align-self:center;margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.count{font-size:14px;color:var(--mute);margin:12px 0 6px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 6px 11px 0;text-decoration:none;color:inherit}
+.row:hover{background:var(--soft)}
+.tab{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;font:600 17px/1 Poppins;text-align:center;border-radius:0 8px 8px 0;padding:6px 2px}.tab small{font-size:9.5px;letter-spacing:.2px;margin-top:3px;font-weight:600}
+.b24{background:var(--r24)}.b7{background:var(--r7)}.bc{background:var(--rc)}.bl{background:var(--rl)}
+.row .nm{font-weight:600;font-size:16px}
+.row .meta{font-size:13.5px;color:var(--mute)}
+.row .snip{font-size:13.5px;color:var(--mute);margin-top:2px}
+.row .snip mark,.blk mark{background:var(--hi);color:inherit}
+.row .rt{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.new{background:#e2f3e7;color:#17663a}.changed{background:#e6eefb;color:#1a4c9c}.moved{background:#fde7e3;color:#a1251b}
+:root[data-theme=dark] .new,:root:not([data-theme=light]) .new{}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .badge{filter:brightness(.85) saturate(1.2)}}
+.empty{padding:30px 0;color:var(--mute)}
+/* detail */
+.back{display:inline-block;margin-bottom:10px;font-size:15px;text-decoration:none;min-height:32px}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px}
+.dh h2{margin:0;font-size:clamp(26px,3.6vw,38px);line-height:1.08;text-wrap:balance}
+.dh .sub{color:var(--mute);margin-top:4px;font-size:15px}
+.pager{display:flex;gap:8px}
+.pager a{border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.card{display:grid;grid-template-columns:200px minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.card .band{color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.card .band .big{font:700 clamp(40px,6vw,56px)/1 Poppins}
+.card .band .u{font:600 18px/1.2 Poppins;margin-top:2px}
+.card .band .t{font-size:14px;opacity:.92;margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.facts div{padding:12px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.facts dt{font-size:12.5px;color:var(--mute);margin:0 0 2px}
+.facts dd{margin:0;font-weight:600;font-size:15px}
+.facts .wide{grid-column:1/-1}
+.facts .q{font-weight:400;font-size:14.5px}
+.oldnote{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 8px}
+.seg button{border:0;background:transparent;padding:9px 16px;cursor:pointer;min-height:40px;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toc{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:8px 0 10px}
+.toc a{flex:none;font-size:13.5px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.blk{max-width:820px}
+.blk h3.h1{font-size:20px;margin:26px 0 8px;padding-top:12px;border-top:2px solid var(--ink)}
+.blk h4{font:600 16.5px/1.35 Poppins;margin:18px 0 6px}
+.blk h5{font:600 15.5px/1.4 Inter;margin:14px 0 4px}
+.blk p{margin:6px 0}
+.blk ul{margin:6px 0;padding-left:22px}.blk ul ul{margin:2px 0;list-style:circle}
+.blk li{margin:3px 0}
+.blk .num{font-weight:600;margin-right:6px}
+.blk .tw{overflow-x:auto;margin:10px 0}
+.blk table{border-collapse:collapse;font-size:14px;min-width:420px}
+.blk td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+.blk tr:first-child td{background:var(--soft)}
+.pages img{display:block;width:100%;max-width:820px;border:1px solid var(--line);border-radius:6px;margin:0 0 12px;background:#fff}
+.src{font-size:13px;color:var(--mute);margin-top:26px;border-top:1px solid var(--line);padding-top:10px;max-width:820px}
+/* notification table */
+.ntb{width:100%;border-collapse:collapse;font-size:14.5px}
+.ntb th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px}
+.ntb td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.ntb tr.grp td{color:#fff;font:600 15px Poppins;padding:9px 10px;border:0}
+.ntb .w.cf{background:var(--conf)}
+.ntb a.dn{font-weight:600;text-decoration:none;color:inherit}
+.ntb a.dn:hover{text-decoration:underline}
+.mk{color:var(--r24);font-weight:700}
+.call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border:2px solid var(--r24);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.call b{font-family:Poppins}
+.call .c{white-space:nowrap;text-align:right;font-size:14.5px}
+.prose{max-width:780px}
+.prose h3{font-size:20px;margin:24px 0 8px}
+.ctb{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px}
+.ctb th{text-align:left;background:var(--soft);padding:8px;font-size:13px}
+.ctb td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.ctb td:first-child{font-weight:600}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 24px}
+.gl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.gl b{font-family:Poppins;font-weight:600}
+details{margin:18px 0}details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--mute)}
+.load{padding:40px 0;color:var(--mute)}
+@media(max-width:700px){.card{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div{border-left:0}
+ .row{grid-template-columns:52px minmax(0,1fr)}.row .rt{grid-column:2;text-align:left;white-space:normal}
+ .dh{grid-template-columns:1fr}.call{grid-template-columns:1fr}.call .c{text-align:left}}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{flex:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:10px}.stack tr.grp td::before{display:none}}
+@media print{header.top,nav.tabs,.pager,.seg,.toc,.back,footer{display:none}body{font-size:12px}}
+@media (prefers-reduced-motion:no-preference){.row{transition:background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').querySelector('thead tr');c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>ID Update</h1><span class="ed">Definisi kes penyakit berjangkit Malaysia · <b>Edisi ke-4 2026</b></span></div>
+  <form class="search" id="sf" role="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#5a6878" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="#5a6878" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Cari penyakit, singkatan, ICD-11 atau kata (cth. BFMP, NS1)" autocomplete="off" aria-label="Cari">
+    <button type="button" id="qc" hidden>Kosongkan</button>
+  </form>
+  <div class="stats" id="stats"></div>
+</div></header>
+<nav class="tabs" aria-label="Bahagian"><div class="wrap">
+  <a href="#penyakit">Penyakit A–Z</a><a href="#notifikasi">Senarai notifikasi</a><a href="#perubahan">Apa yang berubah</a><a href="#panduan">Panduan</a><a href="#glosari">Glosari</a>
+</div></nav>
+<main><div class="wrap" id="view"><p class="load">Memuatkan data Edisi ke-4…</p></div></main>
+<footer><div class="wrap">
+  Rujukan digital tidak rasmi untuk kegunaan pasukan. Sumber berautoriti ialah PDF <i>Case Definitions for Infectious Diseases in Malaysia, 4th Edition 2026</i> (MOH/EPI/84.26(HB)-e), Bahagian Kawalan Penyakit, Kementerian Kesihatan Malaysia. Hak cipta © Kementerian Kesihatan Malaysia; diterbitkan semula untuk kegunaan bukan untung/pendidikan dengan pengiktirafan kepada Pengarah Bahagian Kawalan Penyakit. Kamus ID asal kekal di <a href="https://ruhaifimd.github.io/kamus-id/">ruhaifimd.github.io/kamus-id</a>.
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const V=$('#view');
+let DB=null, IDX=new Map(), F={band:'all',type:'all',lab:false,chg:false,q:''};
+try{const s=JSON.parse(localStorage.getItem('idu-f')||'null');if(s)Object.assign(F,s,{q:''})}catch(e){}
+const IMG=p=>(window.PG&&PG[p])?'data:image/jpeg;base64,'+PG[p]:'p/'+p+'.jpg';
+const BAND={'24':['24','JAM','b24','24 jam'],'7':['7','HARI','b7','7 hari'],'c':['24','KLUSTER','bc','Kluster 24 jam'],'l':['NA','MAKMAL','bl','Makmal (NA)']};const BORD=['24','7','c','l'];
+const STAT={new:['Baharu','new'],changed:['Berubah','changed'],moved:['Tempoh berubah','moved']};
+const TYPES=['Mandatory','Administrative','Administrative (Sentinel)','Event-based','Laboratory','Immediately Notifiable Condition'];
+
+function el(tag,cls,kids){const e=document.createElement(tag);if(cls)e.className=cls;
+  if(kids!=null)(Array.isArray(kids)?kids:[kids]).forEach(k=>{if(k==null)return;e.append(typeof k==='string'?document.createTextNode(k):k)});return e}
+function runs(r){const f=document.createDocumentFragment();(r||[]).forEach(([t,s])=>{let n=document.createTextNode(t);
+  if(s.includes('i')){const i=el('i');i.append(n);n=i}if(s.includes('b')){const b=el('b');b.append(n);n=b}f.append(n)});return f}
+function txt(r){return (r||[]).map(x=>x[0]).join('')}
+function badge(st){if(!STAT[st])return null;return el('span','badge '+STAT[st][1],STAT[st][0])}
+function hiText(s,q){const f=document.createDocumentFragment();if(!q){f.append(s);return f}
+  const lo=s.toLowerCase();let i=0,j;while((j=lo.indexOf(q,i))>-1){f.append(s.slice(i,j));f.append(el('mark',null,s.slice(j,j+q.length)));i=j+q.length}f.append(s.slice(i));return f}
+function save(){try{localStorage.setItem('idu-f',JSON.stringify(F))}catch(e){}}
+
+const EMB=document.getElementById('dbjson');
+(EMB?Promise.resolve(JSON.parse(EMB.textContent)):fetch('data.json').then(r=>r.json())).then(d=>{DB=d;
+  d.diseases.forEach((x,i)=>{x.i=i;x.full=(x.name+' '+x.alias+' '+x.icd+' '+x.blocks.map(b=>b.k==='table'?b.rows.flat().map(txt).join(' '):txt(b.r)).join(' ')).toLowerCase();x.head=(x.name+' '+x.alias+' '+x.icd).toLowerCase();IDX.set(x.id,x)});
+  const n24=d.diseases.filter(x=>x.band==='24'||x.band==='c').length, nch=d.diseases.filter(x=>x.status!=='same').length;
+  $('#stats').replaceChildren(...[[d.diseases.length,'penyakit/sindrom'],[n24,'perlu dinotifikasi dalam 24 jam'],[nch,'baharu atau berubah berbanding senarai lama']].map(([a,b])=>el('span',null,[el('b',null,String(a)),' '+b])));
+  route()}).catch(()=>{V.replaceChildren(el('p','load','Data gagal dimuatkan. Muat semula halaman.'))});
+
+/* ---------- list ---------- */
+function filtered(){const q=F.q.trim().toLowerCase();
+  return DB.diseases.filter(x=>(F.band==='all'||x.band===F.band)&&(F.type==='all'||x.type===F.type)&&(!F.lab||x.lab==='Yes')&&(!F.chg||x.status!=='same')&&(!q||x.full.includes(q)))
+   .map(x=>({x,inHead:!q||x.head.includes(q)})).sort((a,b)=>(b.inHead-a.inHead)||a.x.name.localeCompare(b.x.name))}
+function chip(label,on,fn,sw){const b=el('button','chip',[sw?Object.assign(el('i'),{style:'background:'+sw}):null,label]);b.type='button';b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
+function snippet(x,q){const t=x.full;const j=t.indexOf(q);if(j<0)return null;const raw=x.name+' '+x.alias+' '+x.icd+' '+x.blocks.map(b=>b.k==='table'?b.rows.flat().map(txt).join(' '):txt(b.r)).join(' ');
+  const s=Math.max(0,j-50),e=Math.min(raw.length,j+q.length+70);return el('div','snip',[s?'…':'',hiText(raw.slice(s,e),q),e<raw.length?'…':''])}
+function viewList(){
+  const c1=el('div','chips',[el('span','lbl','Tempoh'),chip('Semua',F.band==='all',()=>{F.band='all';save();viewList()}),
+    ...BORD.map(k=>[k,BAND[k]]).map(([k,v])=>chip(v[3],F.band===k,()=>{F.band=F.band===k?'all':k;save();viewList()},`var(--${v[2].replace('b','r')})`))]);
+  const c2=el('div','chips',[el('span','lbl','Jenis'),chip('Semua',F.type==='all',()=>{F.type='all';save();viewList()}),
+    ...TYPES.map(t=>chip(t.replace('Immediately Notifiable Condition','Immediately notifiable'),F.type===t,()=>{F.type=F.type===t?'all':t;save();viewList()}))]);
+  const c3=el('div','chips',[chip('Perlu pengesahan makmal',F.lab,()=>{F.lab=!F.lab;save();viewList()}),chip('Baharu / berubah sahaja',F.chg,()=>{F.chg=!F.chg;save();viewList()})]);
+  const q=F.q.trim().toLowerCase(), res=filtered();
+  const ul=el('ul','list');
+  res.forEach(({x,inHead})=>{const B=BAND[x.band];
+    const a=el('a','row',[el('span','tab '+B[2],[B[0],el('small',null,B[1])]),
+      el('div',null,[el('div','nm',[hiText(x.name,q),badge(x.status)]),el('div','meta',(x.icd?'ICD-11 '+x.icd+' · ':'')+'ms. '+x.page+(x.alias?' · '+x.alias:'')),(!inHead&&q)?snippet(x,q):null]),
+      el('div','rt',[x.type.replace('Immediately Notifiable Condition','Immediately notifiable'),el('br'),el('b',null,x.when.toLowerCase())])]);
+    a.href='#d-'+x.id;ul.append(el('li',null,a))});
+  V.replaceChildren(c1,c2,c3,el('p','count',res.length+' daripada '+DB.diseases.length+' penyakit'+(q?' sepadan dengan “'+F.q.trim()+'”':'')),res.length?ul:el('p','empty','Tiada padanan. Cuba singkatan lain atau kosongkan penapis.'));
+}
+
+/* ---------- detail ---------- */
+function blocksEl(blocks,q){const w=el('div','blk');let ul=null,ul2=null;const toc=[];let n=0;
+  blocks.forEach(b=>{if(b.k!=='li'){ul=ul2=null}
+    if(b.k==='h1'){const id='s'+(n++);const h=el('h3','h1',[b.num?el('span','num',b.num):null,runs(b.r)]);h.id=id;toc.push([id,txt(b.r)]);w.append(h)}
+    else if(b.k==='h2')w.append(el('h4',null,[b.num?el('span','num',b.num):null,runs(b.r)]));
+    else if(b.k==='h3')w.append(el('h5',null,[b.num?el('span','num',b.num):null,runs(b.r)]));
+    else if(b.k==='p')w.append(el('p',null,[b.num?el('span','num',b.num):null,runs(b.r)]));
+    else if(b.k==='li'){if(b.lvl===2&&ul){if(!ul2){ul2=el('ul');(ul.lastElementChild||ul).append(ul2)}ul2.append(el('li',null,runs(b.r)))}
+      else{if(!ul){ul=el('ul');w.append(ul)}ul2=null;ul.append(el('li',null,runs(b.r)))}}
+    else if(b.k==='table'){const t=el('table');b.rows.forEach(r=>{const tr=el('tr');r.forEach(c=>tr.append(el('td',null,runs(c))));t.append(tr)});w.append(el('div','tw',t))}});
+  if(q){const walk=document.createTreeWalker(w,NodeFilter.SHOW_TEXT);const hits=[];while(walk.nextNode()){const t=walk.currentNode;if(t.nodeValue.toLowerCase().includes(q))hits.push(t)}
+    hits.forEach(t=>t.replaceWith(hiText(t.nodeValue,q)))}
+  return {w,toc}}
+function viewDetail(x){const B=BAND[x.band],D=DB.diseases;const prev=D[(x.i+D.length-1)%D.length],next=D[(x.i+1)%D.length];
+  const q=F.q.trim().toLowerCase();
+  const pl=(a,t)=>{const e=el('a',null,t);e.href='#d-'+a.id;e.title=a.name;return e};
+  const pages=x.pdf.map(p=>p-14);
+  const head=el('div','dh',[el('div',null,[el('h2',null,[x.name,badge(x.status)]),el('div','sub',[x.sub?x.sub+' · ':'',x.icd?'ICD-11: '+x.icd+' · ':'','Edisi ke-4, ms. '+pages[0]+(pages.length>1?'–'+pages[pages.length-1]:'')])]),
+    el('div','pager',[pl(prev,'← '+prev.name.split(' (')[0]),pl(next,next.name.split(' (')[0]+' →')])]);
+  const f=(t,v,cls)=>el('div',cls||null,[el('dt',null,t),el('dd',null,v)]);
+  const big=x.band==='24'?['24','jam']:x.band==='7'?['7','hari']:x.band==='c'?['24','jam · kluster']:['NA','makmal'];
+  const card=el('div','card',[el('div','band '+B[2],[el('div','big',big[0]),el('div','u',big[1]),el('div','t','Tempoh notifikasi')]),
+    el('dl','facts',[f('Jenis surveilans',x.type),f('Pengesahan makmal diperlukan',x.lab==='Yes'?'Ya':'Tidak'),
+      f('Bila notifikasi',x.when.charAt(0)+x.when.slice(1).toLowerCase()),f('Cara notifikasi (senarai daerah)',x.how+(x.note?' — '+x.note:'')+(x.newhow?' ‡':'')),
+      f('Makmal rujukan',x.ref.length?x.ref.join(' · '):'Tiada dinyatakan','wide'),
+      el('div','wide',[el('dt',null,'Kenyataan notifikasi (seksyen Types of Surveillance)'),el('dd','q',x.surv.join(' '))])])]);
+  const old=x.status!=='same'?el('p','oldnote',x.status==='new'?'Baharu: tiada dalam senarai notifikasi daerah yang lama.':['Senarai lama: ',el('b',null,x.old),' → kini: ',el('b',null,(B[3]+' · '+x.when.toLowerCase()))]):null;
+  const {w,toc}=blocksEl(x.blocks,q);
+  const tocEl=el('div','toc',toc.map(([id,t])=>{const a=el('a',null,t);a.href='#d-'+x.id;a.onclick=e=>{e.preventDefault();document.getElementById(id).scrollIntoView({behavior:'smooth'})};return a}));
+  const pg=el('div','pages');pg.hidden=true;
+  const sb=(t,on)=>{const b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed',on);return b};
+  const bT=sb('Teks',true),bP=sb('Halaman asal PDF',false);
+  bT.onclick=()=>{bT.setAttribute('aria-pressed',true);bP.setAttribute('aria-pressed',false);pg.hidden=true;w.hidden=false;tocEl.hidden=false};
+  bP.onclick=()=>{bP.setAttribute('aria-pressed',true);bT.setAttribute('aria-pressed',false);
+    if(!pg.childElementCount)x.pdf.forEach(p=>{const im=el('img');im.loading='lazy';im.alt='Halaman '+(p-14)+' Edisi ke-4';im.src=IMG(p);pg.append(im)});pg.hidden=false;w.hidden=true;tocEl.hidden=true};
+  const back=el('a','back','← Semua penyakit');back.href='#penyakit';
+  V.replaceChildren(back,head,card,old||'',el('div','seg',[bT,bP]),tocEl,w,pg,
+    el('p','src','Teks diekstrak daripada PDF Edisi ke-4 (ms. '+pages.join(', ')+'). Jadual dan rajah kompleks: semak “Halaman asal PDF”. ‡ Kaedah notifikasi untuk penyakit yang baru disenaraikan — sahkan dengan Unit CDC.'));
+  window.scrollTo(0,0)}
+
+/* ---------- notification list ---------- */
+function viewNotif(){const q=F.q.trim().toLowerCase();
+  const groups=[['24','24 JAM','b24'],['7','7 HARI','b7'],['c','KLUSTER / WABAK · 24 JAM','bc'],['l','BERASASKAN MAKMAL · NA','bl']];
+  const seen=new Set();const rows=[];
+  DB.diseases.forEach(x=>{const k=x.how+x.when+x.band;const label=/^(Acquired|Human Immuno)/.test(x.name)?'HIV / AIDS':/^Tetanus/.test(x.name)?'Tetanus (neonatal & other)':x.name;
+    if(seen.has(label))return;seen.add(label);rows.push({band:x.band,name:label,id:x.id,type:x.type,lab:x.lab==='Yes'?'Ya':'Tidak',when:x.when,how:x.how+(x.note?' — '+x.note:''),st:x.status,newhow:x.newhow})});
+  DB.local.forEach(l=>rows.push({band:l.band,name:l.d,local:true,type:'—',lab:'—',when:l.w,how:l.how}));
+  const call=el('div','call',[el('div',null,[el('b',null,'Notifikasi 24 jam: '),'sila telefon Unit CDC dahulu sebelum menghantar e-Notifikasi semasa waktu pejabat, atau hubungi pegawai on-call selepas waktu pejabat, hujung minggu dan cuti umum.']),
+    el('div','c',[el('b',null,'Unit CDC PKD Segamat'),el('br'),'07-931 3357 (ext 209)',el('br'),'cdc_pkdsgt@moh.gov.my'])]);
+  const t=el('table','ntb stack');t.append(el('thead',null,el('tr',null,['Penyakit','Jenis','Makmal','Bila notifikasi','Cara notifikasi'].map(h=>el('th',null,h)))));
+  const tb=el('tbody');
+  groups.forEach(([k,lab,cls])=>{const rs=rows.filter(r=>r.band===k&&(!q||(r.name+' '+r.how+' '+r.when).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));if(!rs.length)return;
+    const g=el('tr','grp');const td=el('td',cls,lab+' · '+rs.length);td.colSpan=5;g.append(td);tb.append(g);
+    rs.forEach(r=>{const nm=r.local?el('span',null,[r.name,el('span','mk',' †')]):Object.assign(el('a','dn',r.name),{href:'#d-'+r.id});
+      const wcls=/CONFIRMED|LAB/.test(r.when)&&!/^SUSPECTED/.test(r.when)?'w cf':'w';
+      tb.append(el('tr',null,[el('td',null,[nm,badge(r.st)]),el('td',null,r.type),el('td',null,r.lab),el('td',wcls,r.when.toLowerCase()),el('td',null,r.how+(r.newhow?' ‡':''))]))})});
+  t.append(tb);
+  const det=el('details',null,[el('summary',null,'Lihat jadual asal (ms. 112–114) dan borang notifikasi (Appendix 1–2)')]);const dp=el('div','pages');det.append(dp);
+  det.addEventListener('toggle',()=>{if(det.open&&!dp.childElementCount)[126,127,128,129,130].forEach(p=>{const im=el('img');im.loading='lazy';im.alt='Halaman '+(p-14)+' Edisi ke-4';im.src=IMG(p);dp.append(im)})});
+  V.replaceChildren(el('h2',null,'Senarai penyakit wajib notifikasi'),el('p',null,'Disusun mengikut tempoh notifikasi Edisi ke-4. “Bila notifikasi” mengikut seksyen 3 setiap penyakit; “Cara notifikasi” mengikut senarai daerah (borang manual Rev/2025, Appendix 1).'),call,el('div','scroll',t),
+    el('p','src','† Tiada dalam Edisi ke-4 — dikekalkan daripada senarai daerah terdahulu. ‡ Baru disenaraikan — sahkan saluran notifikasi dengan Unit CDC. Nota jadual Edisi ke-4: tempoh notifikasi hendaklah mengikut akta / arahan pentadbiran / garis panduan / protokol terkini. Malaria: kes BFMP+ didaftar dalam 24 jam.'),det)}
+
+/* ---------- changes ---------- */
+function ctable(head,rows){const t=el('table','ctb stack');t.append(el('thead',null,el('tr',null,head.map(h=>el('th',null,h)))));const tb=el('tbody');rows.forEach(r=>tb.append(el('tr',null,r.map(c=>el('td',null,c)))));t.append(tb);return t}
+function viewChanges(){const C=DB.changes;
+  V.replaceChildren(el('div','prose',[el('h2',null,'Apa yang berubah'),
+    el('p',null,'Perbandingan antara senarai notifikasi daerah terdahulu (PKD Segamat) dengan Edisi ke-4 2026. Kamus ID asal tidak diubah dan kekal di pautannya sendiri.'),
+    el('h3',null,'Tempoh notifikasi berubah'),ctable(['Penyakit','Senarai lama','Edisi ke-4 2026','Catatan'],C.moved),
+    el('h3',null,'Kriteria “bila notifikasi” atau nama dikemas kini'),ctable(['Penyakit','Senarai lama','Edisi ke-4 2026'],C.when),
+    el('h3',null,'Ditambah'),ctable(['Penyakit / sindrom','Tempoh','Jenis & kriteria'],C.new),
+    el('h3',null,'Lain-lain'),el('ul',null,[el('li',null,'Lajur “notification criteria (clinical/lab based)” diganti dengan “jenis surveilans” dan “pengesahan makmal diperlukan” seperti jadual Edisi ke-4 (ms. 112–114).'),
+      el('li',null,'Borang notifikasi manual: Rev 2023 → Rev/2025 (Appendix 1). SARS guna borang khas (Appendix 2).'),
+      el('li',null,'Dikekalkan walaupun tiada dalam Edisi ke-4: '+C.kept.join(', ')+'.'),el('li',null,'Tiada perubahan: '+C.same.join(', ')+'.')])]))}
+
+/* ---------- guide ---------- */
+function viewGuide(){const P=t=>el('p',null,t);
+  V.replaceChildren(el('div','prose',[el('h2',null,'Panduan ringkas'),
+    el('h3',null,'Asas undang-undang'),P('Notifikasi penyakit berjangkit diwajibkan di bawah Akta Pencegahan dan Pengawalan Penyakit Berjangkit 1988 [Akta 342] dan Perintah Pencegahan dan Pengawalan Penyakit Berjangkit (Pindaan Jadual Pertama) 2024. Edisi ke-4 menyatakan 33 penyakit berjangkit wajib dinotifikasi dari segi undang-undang; sebahagian penyakit lain dinotifikasi melalui arahan pentadbiran.'),
+    P('Seksyen 10(2) Akta 342: setiap pengamal perubatan yang merawat seseorang yang menghidap, atau menyedari atau mempunyai sebab untuk mempercayai atau mengesyaki kewujudan, sesuatu penyakit berjangkit hendaklah memberi notis dengan kadar segera kepada Pegawai Kesihatan yang terdekat.'),
+    el('h3',null,'Cara laporan'),el('ul',null,[el('li',null,'Doktor melaporkan berdasarkan diagnosis klinikal, dengan atau tanpa pengesahan makmal, kepada pihak berkuasa kesihatan daerah.'),
+      el('li',null,'Pegawai kesihatan daerah menentukan sama ada kes memenuhi definisi kes surveilans sebelum didaftarkan; kes yang tidak lengkap boleh dilaporkan sebagai probable atau suspected dan disahkan kemudian.'),
+      el('li',null,'Laporan tidak boleh ditangguhkan menunggu data epidemiologi lengkap, dan kes tidak boleh dibiarkan tanpa laporan atau dipadam kerana data tidak lengkap.'),
+      el('li',null,'Tempoh notifikasi hendaklah mengikut akta, arahan pentadbiran, garis panduan atau protokol terkini (Nota 3, jadual ms. 114).')]),
+    el('h3',null,'Klasifikasi kes'),el('ul',null,[el('li',null,[el('b',null,'Suspected'),' — kes yang dikelaskan sebagai disyaki untuk tujuan laporan.']),el('li',null,[el('b',null,'Probable'),' — kes yang dikelaskan sebagai kemungkinan untuk tujuan laporan.']),el('li',null,[el('b',null,'Confirmed'),' — kes yang dikelaskan sebagai disahkan untuk tujuan laporan.'])]),
+    P('Tindakan kawalan perlu dimulakan sebaik masalah dikenal pasti, walaupun maklumat belum cukup untuk menentukan sama ada kes memenuhi definisi kes.'),
+    el('h3',null,'Cara guna app ini'),el('ul',null,[el('li',null,'Carian merangkumi nama, singkatan, kod ICD-11 dan seluruh teks definisi kes.'),el('li',null,'Setiap penyakit ada kad ringkas (tempoh, jenis, pengesahan makmal, bila dan cara notifikasi, makmal rujukan) diikuti teks penuh.'),
+      el('li',null,'Teks diekstrak secara automatik daripada PDF; untuk jadual atau rajah, tekan “Halaman asal PDF” untuk melihat halaman sebenar.')]),
+    el('h3',null,'Guna tanpa internet'),el('ul',null,[el('li',null,[el('b',null,'Fail HTML tunggal: '),'simpan fail ID_Update_Offline.html dan buka dengan Chrome, Edge atau Firefox (komputer) atau Chrome (Android). Semua data dan halaman PDF ada di dalam fail.']),
+      el('li',null,[el('b',null,'App telefon (PWA): '),'buka pautan app sekali dengan internet, kemudian pilih “Add to Home screen / Tambah ke Skrin Utama” (Chrome Android) atau Share → “Add to Home Screen” (Safari iPhone). Selepas itu app boleh dibuka tanpa internet.'])]),
+    el('p','src',DB.edition+' · '+DB.code+' · ISBN '+DB.isbn+' · Data app disusun '+DB.built+'.')]))}
+
+function viewGloss(){const q=F.q.trim().toLowerCase();const g=DB.glossary.filter(([a,b])=>!q||(a+' '+b).toLowerCase().includes(q));
+  V.replaceChildren(el('h2',null,'Glosari singkatan'),el('p','count',g.length+' singkatan'+(q?' sepadan':'')),el('div','gl',g.map(([a,b])=>el('div',null,[el('b',null,a),el('span',null,b)]))))}
+
+/* ---------- routing ---------- */
+function route(){if(!DB)return;const h=location.hash.slice(1)||'penyakit';
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',false));
+  const cur=h.startsWith('d-')?'penyakit':h;const na=document.querySelector('nav.tabs a[href="#'+cur+'"]');if(na)na.setAttribute('aria-current','page');
+  if(h.startsWith('d-')&&IDX.has(h.slice(2)))return viewDetail(IDX.get(h.slice(2)));
+  ({notifikasi:viewNotif,perubahan:viewChanges,panduan:viewGuide,glosari:viewGloss}[h]||viewList)()}
+addEventListener('hashchange',route);
+const qi=$('#q'),qc=$('#qc');let tm;
+qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{F.q=qi.value;qc.hidden=!qi.value;const h=location.hash.slice(1)||'penyakit';
+  if(h==='notifikasi'||h==='glosari')route();else if(h==='penyakit')viewList();else location.hash='penyakit'},140)});
+qc.onclick=()=>{qi.value='';F.q='';qc.hidden=true;route();qi.focus()};
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const r=DB&&filtered();if(r&&r.length===1)location.hash='d-'+r[0].x.id});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
