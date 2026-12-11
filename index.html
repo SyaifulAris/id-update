@@ -34,6 +34,7 @@ header.top{background:var(--navy);color:#fff;padding:22px 0 18px}
 .search svg{flex:none}
 .search input{flex:1;border:0;outline:0;background:transparent;color:#14202e;font-size:17px;padding:11px 4px;min-height:44px}
 .search button{border:0;background:#e9eef5;color:#14202e;border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
+.by{margin-top:6px;font-size:14px;color:#c9d6e8}.by b{color:#fff;font-weight:600;white-space:nowrap}
 .stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:#c9d6e8}
 .stats b{color:#fff;font-family:Poppins;font-weight:600}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -42,7 +43,7 @@ nav.tabs a{flex:none;text-decoration:none;color:var(--mute);padding:13px 14px;fo
 nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--r24)}
 main{padding:20px 0 60px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.chips .lbl{font-size:13px;color:var(--mute);align-self:center;margin-right:2px}
+.chips .lbl{flex:none;font-size:13px;color:var(--mute);align-self:center;margin-right:2px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;min-height:36px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
@@ -137,6 +138,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><h1>ID Update</h1><span class="ed">Definisi kes penyakit berjangkit Malaysia · <b>Edisi ke-4 2026</b></span></div>
+  <div class="by">Disediakan oleh <b>Dr Syaiful Aris</b> dan <b>CDC Team, PKD Segamat</b></div>
   <form class="search" id="sf" role="search">
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#5a6878" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="#5a6878" stroke-width="2.2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Cari penyakit, singkatan, ICD-11 atau kata (cth. BFMP, NS1)" autocomplete="off" aria-label="Cari">
