@@ -138,6 +138,39 @@ details{margin:18px 0}details summary{cursor:pointer;font-weight:600;min-height:
 .gtag{font-size:11px;font-weight:600;border-radius:5px;padding:1px 6px;white-space:nowrap}
 .tr{background:#e2f3e7;color:#17663a}.tk{background:#e6eefb;color:#1a4c9c}.tc{background:#fdecd8;color:#8a4b00}
 .prose.wide{max-width:900px}.loc li{font-size:14.5px}
+.mgmt{max-width:820px;margin-top:6px}
+.mgmt h4{font:600 17px/1.35 Poppins;margin:24px 0 8px}
+.mintro{font-size:14.5px;color:var(--mute)}
+.mi{margin:8px 0 14px}.mi ul{margin:4px 0;padding-left:22px}.mi li{margin:3px 0}
+.msrc{font-size:12.5px;color:var(--mute);margin-top:3px}
+.mcap{font-weight:600;margin:6px 0 4px;font-size:14.5px}.mnote{font-size:13.5px;color:var(--mute);margin:5px 0}.mlead{font-weight:600;margin:4px 0}
+.mgmt table{border-collapse:collapse;font-size:14px;width:100%;min-width:420px}
+.mgmt td,.mgmt th{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}.mgmt th{background:var(--soft)}
+.mcall{border-left:4px solid var(--rc);background:var(--soft);padding:10px 12px;border-radius:6px;font-size:14.5px}
+.mcall.upd{border-color:#2e8b57}.mcall.old{border-color:var(--r7)}.mcall.warn{border-color:var(--r24)}
+.mimg{margin:10px 0}.mimg summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--link)}
+.mimg img{width:100%;max-width:760px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.mrefs{font-size:13.5px;padding-left:0;list-style:none}.mrefs li{margin:6px 0}
+.mjump{border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin:4px 0 8px 8px;display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:14px;text-decoration:none;background:var(--hi);color:var(--ink)}
+.flow{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
+.ftop{display:grid;grid-template-columns:210px minmax(0,1fr);gap:12px;align-items:start}
+.fbox{background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;font-weight:600;font-size:14px;text-align:center}
+.fstart{background:var(--r24);color:#fff;border-color:var(--r24)}.fmid{background:var(--ink);color:var(--bg)}
+.fside{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px 8px 26px;font-size:13.5px}
+.farr{position:relative;height:36px;margin-left:104px;border-left:2px solid var(--ink)}
+.farr::after{content:'';position:absolute;left:-6px;bottom:-2px;border:5px solid transparent;border-top:8px solid var(--ink)}
+.farr span{position:absolute;left:10px;top:9px;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.fcont{display:flex;gap:12px;align-items:center}.fcont .fbox{width:210px}.fnone{font-size:13px;color:var(--mute)}
+.fbr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:2px solid var(--ink);padding-top:10px}
+.fcol{display:flex;flex-direction:column;gap:6px}.fsplit{display:grid;grid-template-columns:1fr;gap:6px}
+.fy,.fn,.fsub{font-size:12px;font-weight:600;color:var(--mute);margin:2px 0}
+.fl{margin:0;padding:6px 8px 6px 20px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font-size:12.5px}div.fl{padding-left:8px}
+.fpair{border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:12.5px;background:var(--bg)}
+.fcond{background:var(--hi);padding:4px 7px;font-weight:600}.fact{padding:5px 7px}
+.fupd{font-size:12.5px;background:#e2f3e7;color:#17663a;border-radius:6px;padding:6px 8px;font-weight:600}
+.ffoot{font-size:12.5px;color:var(--mute);margin-top:10px}.ffoot p{margin:3px 0}
+@media(max-width:760px){.ftop{grid-template-columns:1fr}.fbr{grid-template-columns:1fr 1fr}.farr{margin-left:30px}.fcont .fbox{width:auto;flex:1}}
+@media(max-width:480px){.fbr{grid-template-columns:1fr}.fsplit{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--mute)}
 .load{padding:40px 0;color:var(--mute)}
 @media(max-width:700px){.card{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div{border-left:0}
@@ -255,7 +288,8 @@ function viewDetail(x){const B=BAND[x.band],D=DB.diseases;const prev=D[(x.i+D.le
   bP.onclick=()=>{bP.setAttribute('aria-pressed',true);bT.setAttribute('aria-pressed',false);
     if(!pg.childElementCount)x.pdf.forEach(p=>{const im=el('img');im.loading='lazy';im.alt='Halaman '+(p-14)+' Edisi ke-4';im.src=IMG(p);pg.append(im)});pg.hidden=false;w.hidden=true;tocEl.hidden=true};
   const back=el('a','back','← Semua penyakit');back.href='#penyakit';
-  V.replaceChildren(back,head,card,old||'',guidesEl(x),el('div','seg',[bT,bP]),tocEl,w,pg,
+  let jump='';if(x.mgmt){jump=el('a','mjump','Carta aliran & rawatan ↓');jump.href='#d-'+x.id;jump.onclick=e=>{e.preventDefault();document.getElementById('mgmt').scrollIntoView({behavior:'smooth'})}}
+  V.replaceChildren(back,head,card,old||'',guidesEl(x),el('div',null,[el('div','seg',[bT,bP]),jump]),tocEl,w,pg,mgmtEl(x),
     el('p','src','Teks diekstrak daripada PDF Edisi ke-4 (ms. '+pages.join(', ')+'). Jadual dan rajah kompleks: semak “Halaman asal PDF”. ‡ Kaedah notifikasi untuk penyakit yang baru disenaraikan — sahkan dengan Unit CDC.'));
   window.scrollTo(0,0)}
 
@@ -313,6 +347,33 @@ function viewGuide(){const P=t=>el('p',null,t);
 function viewGloss(){const q=F.q.trim().toLowerCase();const g=DB.glossary.filter(([a,b])=>!q||(a+' '+b).toLowerCase().includes(q));
   V.replaceChildren(el('h2',null,'Glosari singkatan'),el('p','count',g.length+' singkatan'+(q?' sepadan':'')),el('div','gl',g.map(([a,b])=>el('div',null,[el('b',null,a),el('span',null,b)]))))}
 
+
+
+/* ---------- case/contact management & treatment ---------- */
+function srcEl(s){return s&&s.length?el('div','msrc',['Sumber: ',s.join(', ')]):null}
+function mTable(it){const t=el('table');if(it.head)t.append(el('tr',null,it.head.map(h=>el('th',null,h))));it.rows.forEach(r=>t.append(el('tr',null,r.map(c=>el('td',null,c)))));return t}
+function mImg(f,cap){const d=el('details','mimg',[el('summary',null,'Lihat: '+cap)]);d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('img')){const im=el('img');im.alt=cap;im.loading='lazy';im.src=IMG(f);d.append(im)}});return d}
+function mItem(it){
+  if(it.k==='p')return el('div','mi',[el('p',null,it.t),srcEl(it.src)]);
+  if(it.k==='ul')return el('div','mi',[it.lead?el('p','mlead',it.lead):null,el('ul',null,it.items.map(t=>el('li',null,t))),srcEl(it.src)]);
+  if(it.k==='table')return el('div','mi',[it.cap?el('p','mcap',it.cap):null,el('div','tw',mTable(it)),it.note?el('p','mnote',it.note):null,srcEl(it.src)]);
+  if(it.k==='note'){const lb={upd:'Kemas kini 2017. ',old:'Perbezaan 2014 vs 2017. ',warn:'Perhatian. '}[it.tone];return el('div','mi',[el('div','mcall '+(it.tone||''),[lb?el('b',null,lb):null,it.t]),srcEl(it.src)])}
+  if(it.k==='img')return mImg(it.f,it.cap);
+  return null}
+function flowEl(f){
+  const box=(t,cls)=>el('div','fbox'+(cls?' '+cls:''),t);
+  const arrow=lbl=>el('div','farr',lbl?el('span',null,lbl):null);
+  const br=el('div','fbr',f.branches.map(b=>{const c=el('div','fcol',[box(b.t)]);
+    if(b.pos)c.append(el('div','fsplit',[el('div',null,[el('div','fy','Positive'),el('ul','fl',b.pos.map(t=>el('li',null,t)))]),el('div',null,[el('div','fn','Negative'),el('div','fl',b.neg)])]));
+    if(b.contact)c.append(el('div','fsub','Contact'),...b.contact.map(([a,t])=>el('div','fpair',[el('div','fcond',a),el('div','fact',t)])),el('div','fsub','Locality'),el('ul','fl',b.locality.map(t=>el('li',null,t))));
+    if(b.upd)c.append(el('div','fupd',b.upd));return c}));
+  return el('div','flow',[el('div','ftop',[box(f.case,'fstart'),el('ul','fside',f.caseActions.map(a=>el('li',null,a)))]),arrow(f.notify),
+    el('div','fcont',[box(f.contact,'fmid'),el('span','fnone',f.none)]),arrow(''),br,el('div','ffoot',f.foot.map(t=>el('p',null,t))),srcEl(f.src),mImg(f.img,f.imgcap)])}
+function mgmtEl(x){const m=x.mgmt;if(!m)return '';
+  const s=el('section','mgmt',[el('h3','h1',m.title),el('p','mintro',m.intro),el('h4',null,m.flow.title),flowEl(m.flow)]);s.id='mgmt';
+  m.sections.forEach(sec=>{s.append(el('h4',null,sec.h));sec.items.forEach(it=>{const e=mItem(it);if(e)s.append(e)})});
+  s.append(el('h4',null,'Rujukan'),el('ul','mrefs',m.refs.map(([id,t])=>el('li',null,[el('b',null,id+' '),t]))));
+  return s}
 
 /* ---------- guidelines ---------- */
 const TAGS={R:['Rawatan','tr'],K:['Pengurusan kes & wabak','tk'],C:['Kawalan & pencegahan','tc']};let GT='all';
