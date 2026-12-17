@@ -124,6 +124,20 @@ main{padding:20px 0 60px}
 .gl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .gl b{font-family:Poppins;font-weight:600}
 details{margin:18px 0}details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.guides{border:1px solid var(--line);border-radius:14px;padding:4px 18px 12px;margin:0 0 18px;max-width:820px}
+.guides h3{font-size:19px;margin:12px 0 2px}
+.gnote{font-size:13.5px;color:var(--mute);margin:0 0 4px}
+.gg h4{font:600 13.5px/1.3 Inter;color:var(--mute);margin:12px 0 2px;text-transform:none}
+.gl2{list-style:none;margin:0;padding:0}
+.gl2 li{padding:9px 0;border-top:1px solid var(--line)}
+.gl2 a.gt{font-weight:600;text-decoration:none}.gl2 a.gt:hover{text-decoration:underline}
+.gt.off{font-weight:600;color:var(--mute)}
+.gm,.gd{font-size:13px;color:var(--mute);margin-top:2px}
+.gd a{color:var(--link)}
+.gts{display:inline-flex;gap:4px;margin-left:6px;vertical-align:1px;flex-wrap:wrap}
+.gtag{font-size:11px;font-weight:600;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.tr{background:#e2f3e7;color:#17663a}.tk{background:#e6eefb;color:#1a4c9c}.tc{background:#fdecd8;color:#8a4b00}
+.prose.wide{max-width:900px}.loc li{font-size:14.5px}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--mute)}
 .load{padding:40px 0;color:var(--mute)}
 @media(max-width:700px){.card{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div{border-left:0}
@@ -147,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
   <div class="stats" id="stats"></div>
 </div></header>
 <nav class="tabs" aria-label="Bahagian"><div class="wrap">
-  <a href="#penyakit">Penyakit A–Z</a><a href="#notifikasi">Senarai notifikasi</a><a href="#perubahan">Apa yang berubah</a><a href="#panduan">Panduan</a><a href="#glosari">Glosari</a>
+  <a href="#penyakit">Penyakit A–Z</a><a href="#notifikasi">Senarai notifikasi</a><a href="#garis-panduan">Garis panduan</a><a href="#perubahan">Apa yang berubah</a><a href="#panduan">Panduan</a><a href="#glosari">Glosari</a>
 </div></nav>
 <main><div class="wrap" id="view"><p class="load">Memuatkan data Edisi ke-4…</p></div></main>
 <footer><div class="wrap">
@@ -177,7 +191,7 @@ function save(){try{localStorage.setItem('idu-f',JSON.stringify(F))}catch(e){}}
 
 const EMB=document.getElementById('dbjson');
 (EMB?Promise.resolve(JSON.parse(EMB.textContent)):fetch('data.json').then(r=>r.json())).then(d=>{DB=d;
-  d.diseases.forEach((x,i)=>{x.i=i;x.full=(x.name+' '+x.alias+' '+x.icd+' '+x.blocks.map(b=>b.k==='table'?b.rows.flat().map(txt).join(' '):txt(b.r)).join(' ')).toLowerCase();x.head=(x.name+' '+x.alias+' '+x.icd).toLowerCase();IDX.set(x.id,x)});
+  d.diseases.forEach((x,i)=>{x.i=i;x.full=(x.name+' '+x.alias+' '+x.icd+' '+x.blocks.map(b=>b.k==='table'?b.rows.flat().map(txt).join(' '):txt(b.r)).join(' ')+' '+(x.gl||[]).map(k=>(d.docs[k]||[''])[0]).join(' ')).toLowerCase();x.head=(x.name+' '+x.alias+' '+x.icd).toLowerCase();IDX.set(x.id,x)});
   const n24=d.diseases.filter(x=>x.band==='24'||x.band==='c').length, nch=d.diseases.filter(x=>x.status!=='same').length;
   $('#stats').replaceChildren(...[[d.diseases.length,'penyakit/sindrom'],[n24,'perlu dinotifikasi dalam 24 jam'],[nch,'baharu atau berubah berbanding senarai lama']].map(([a,b])=>el('span',null,[el('b',null,String(a)),' '+b])));
   route()}).catch(()=>{V.replaceChildren(el('p','load','Data gagal dimuatkan. Muat semula halaman.'))});
@@ -187,7 +201,7 @@ function filtered(){const q=F.q.trim().toLowerCase();
   return DB.diseases.filter(x=>(F.band==='all'||x.band===F.band)&&(F.type==='all'||x.type===F.type)&&(!F.lab||x.lab==='Yes')&&(!F.chg||x.status!=='same')&&(!q||x.full.includes(q)))
    .map(x=>({x,inHead:!q||x.head.includes(q)})).sort((a,b)=>(b.inHead-a.inHead)||a.x.name.localeCompare(b.x.name))}
 function chip(label,on,fn,sw){const b=el('button','chip',[sw?Object.assign(el('i'),{style:'background:'+sw}):null,label]);b.type='button';b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
-function snippet(x,q){const t=x.full;const j=t.indexOf(q);if(j<0)return null;const raw=x.name+' '+x.alias+' '+x.icd+' '+x.blocks.map(b=>b.k==='table'?b.rows.flat().map(txt).join(' '):txt(b.r)).join(' ');
+function snippet(x,q){const t=x.full;const j=t.indexOf(q);if(j<0)return null;const raw=x.name+' '+x.alias+' '+x.icd+' '+x.blocks.map(b=>b.k==='table'?b.rows.flat().map(txt).join(' '):txt(b.r)).join(' ')+' '+(x.gl||[]).map(k=>(DB.docs[k]||[''])[0]).join(' ');
   const s=Math.max(0,j-50),e=Math.min(raw.length,j+q.length+70);return el('div','snip',[s?'…':'',hiText(raw.slice(s,e),q),e<raw.length?'…':''])}
 function viewList(){
   const c1=el('div','chips',[el('span','lbl','Tempoh'),chip('Semua',F.band==='all',()=>{F.band='all';save();viewList()}),
@@ -241,7 +255,7 @@ function viewDetail(x){const B=BAND[x.band],D=DB.diseases;const prev=D[(x.i+D.le
   bP.onclick=()=>{bP.setAttribute('aria-pressed',true);bT.setAttribute('aria-pressed',false);
     if(!pg.childElementCount)x.pdf.forEach(p=>{const im=el('img');im.loading='lazy';im.alt='Halaman '+(p-14)+' Edisi ke-4';im.src=IMG(p);pg.append(im)});pg.hidden=false;w.hidden=true;tocEl.hidden=true};
   const back=el('a','back','← Semua penyakit');back.href='#penyakit';
-  V.replaceChildren(back,head,card,old||'',el('div','seg',[bT,bP]),tocEl,w,pg,
+  V.replaceChildren(back,head,card,old||'',guidesEl(x),el('div','seg',[bT,bP]),tocEl,w,pg,
     el('p','src','Teks diekstrak daripada PDF Edisi ke-4 (ms. '+pages.join(', ')+'). Jadual dan rajah kompleks: semak “Halaman asal PDF”. ‡ Kaedah notifikasi untuk penyakit yang baru disenaraikan — sahkan dengan Unit CDC.'));
   window.scrollTo(0,0)}
 
@@ -299,16 +313,47 @@ function viewGuide(){const P=t=>el('p',null,t);
 function viewGloss(){const q=F.q.trim().toLowerCase();const g=DB.glossary.filter(([a,b])=>!q||(a+' '+b).toLowerCase().includes(q));
   V.replaceChildren(el('h2',null,'Glosari singkatan'),el('p','count',g.length+' singkatan'+(q?' sepadan':'')),el('div','gl',g.map(([a,b])=>el('div',null,[el('b',null,a),el('span',null,b)]))))}
 
+
+/* ---------- guidelines ---------- */
+const TAGS={R:['Rawatan','tr'],K:['Pengurusan kes & wabak','tk'],C:['Kawalan & pencegahan','tc']};let GT='all';
+function docLink(d){return d[4]?Object.assign(el('a','gt',d[0]),{href:d[4],target:'_blank',rel:'noopener'}):el('span','gt off',d[0])}
+function docItem(k,showDis){const d=DB.docs[k];if(!d)return null;
+  const meta=el('div','gm',[d[2],d[1]&&d[1]!=='—'?' · '+d[1]:'',d[4]?'':' · tiada salinan awam dalam talian — dapatkan daripada BKP/JKN']);
+  const tg=el('span','gts',[...d[3]].map(c=>el('span','gtag '+TAGS[c][1],TAGS[c][0])));
+  const li=el('li',d[4]?null:'off',[docLink(d),tg,meta]);
+  if(showDis){const ds=DB.diseases.filter(x=>(x.gl||[]).includes(k));
+    if(ds.length)li.append(el('div','gd',['Penyakit: ',...ds.flatMap((x,i)=>[i?', ':'',Object.assign(el('a',null,x.name.split(' (')[0]),{href:'#d-'+x.id})])]))}
+  return li}
+function guidesEl(x){const ks=(x.gl||[]).filter(k=>DB.docs[k]);if(!ks.length)return '';
+  const groups=['R','K','C'].map(c=>{const it=ks.filter(k=>DB.docs[k][3][0]===c);return it.length?el('div','gg',[el('h4',null,TAGS[c][0]),el('ul','gl2',it.map(k=>docItem(k)))]):null}).filter(Boolean);
+  const more=el('a',null,'Lihat semua garis panduan →');more.href='#garis-panduan';
+  return el('section','guides',[el('h3',null,'Garis panduan, CPG & rujukan'),
+    el('p','gnote',['Rawatan, aliran pengurusan kes positif/wabak dan kawalan — daripada KKM, JKN dan WHO (disusun '+DB.docs_built+'). Pautan memerlukan internet; sentiasa semak edisi terkini. ',more]),...groups])}
+function viewGuides(){const q=F.q.trim().toLowerCase();
+  const chips=el('div','chips',[el('span','lbl','Kategori'),chip('Semua',GT==='all',()=>{GT='all';viewGuides()}),...Object.entries(TAGS).map(([c,v])=>chip(v[0],GT===c,()=>{GT=GT===c?'all':c;viewGuides()}))]);
+  const match=k=>{const d=DB.docs[k];if(!d)return false;if(GT!=='all'&&!d[3].includes(GT))return false;if(!q)return true;
+    const ds=DB.diseases.filter(x=>(x.gl||[]).includes(k)).map(x=>x.name+' '+x.alias).join(' ');return (d[0]+' '+d[2]+' '+d[1]+' '+ds).toLowerCase().includes(q)};
+  const sec=(title,keys,showDis)=>{const ks=keys.filter(match);return ks.length?[el('h3',null,title+' · '+ks.length),el('ul','gl2',ks.map(k=>docItem(k,showDis)))]:[]};
+  const gen=DB.docs_general;
+  const dk=[...new Set(DB.diseases.flatMap(x=>x.gl||[]))].filter(k=>DB.docs[k]&&!gen.includes(k)).sort((a,b)=>(DB.docs[a][4]?0:1)-(DB.docs[b][4]?0:1)||DB.docs[a][0].localeCompare(DB.docs[b][0]));
+  const loc=Object.entries(DB.docs_local).map(([n,ks])=>el('li',null,[el('b',null,n+': '),...ks.flatMap((k,i)=>[i?'; ':'',docLink(DB.docs[k])])]));
+  const online=Object.values(DB.docs).filter(d=>d[4]).length;
+  V.replaceChildren(el('div','prose wide',[el('h2',null,'Garis panduan & CPG'),
+    el('p',null,'CPG rawatan, garis panduan pengurusan kes/wabak dan kawalan bagi semua penyakit dalam app ini — '+online+' dokumen dengan pautan, '+(Object.keys(DB.docs).length-online)+' dirujuk dalam Edisi ke-4 tetapi tiada salinan awam ditemui (kelabu). Gunakan kotak carian di atas untuk menapis.'),
+    chips,...sec('Umum (semua penyakit)',gen,false),...sec('Mengikut penyakit',dk,true),
+    el('h3',null,'Item senarai daerah (tiada dalam Edisi ke-4)'),el('ul','gl2 loc',loc),
+    el('p','src','Disusun '+DB.docs_built+' daripada laman KKM (Penerbitan → Garis Panduan, Panduan Amalan Klinikal), JKN Johor dan WHO. Pautan boleh berubah apabila laman dikemas kini; jika pautan gagal, cari tajuk dokumen di laman KKM.')]))}
+
 /* ---------- routing ---------- */
 function route(){if(!DB)return;const h=location.hash.slice(1)||'penyakit';
   document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',false));
   const cur=h.startsWith('d-')?'penyakit':h;const na=document.querySelector('nav.tabs a[href="#'+cur+'"]');if(na)na.setAttribute('aria-current','page');
   if(h.startsWith('d-')&&IDX.has(h.slice(2)))return viewDetail(IDX.get(h.slice(2)));
-  ({notifikasi:viewNotif,perubahan:viewChanges,panduan:viewGuide,glosari:viewGloss}[h]||viewList)()}
+  ({'garis-panduan':viewGuides,notifikasi:viewNotif,perubahan:viewChanges,panduan:viewGuide,glosari:viewGloss}[h]||viewList)()}
 addEventListener('hashchange',route);
 const qi=$('#q'),qc=$('#qc');let tm;
 qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{F.q=qi.value;qc.hidden=!qi.value;const h=location.hash.slice(1)||'penyakit';
-  if(h==='notifikasi'||h==='glosari')route();else if(h==='penyakit')viewList();else location.hash='penyakit'},140)});
+  if(h==='notifikasi'||h==='glosari'||h==='garis-panduan')route();else if(h==='penyakit')viewList();else location.hash='penyakit'},140)});
 qc.onclick=()=>{qi.value='';F.q='';qc.hidden=true;route();qi.focus()};
 $('#sf').addEventListener('submit',e=>{e.preventDefault();const r=DB&&filtered();if(r&&r.length===1)location.hash='d-'+r[0].x.id});
 }
